@@ -1,0 +1,31 @@
+# RESTgym API manifest
+manifest_version: 1
+
+id: scs
+name: String Case Study (SCS)
+# version:                        # not declared (artificial API, developed by the authors of the WebFuzzing Dataset)
+description: Artificial API exposing examples of string algorithms via REST.
+domain: synthetic
+# license:                        # not declared (artificial examples coming from different sources)
+repository: https://github.com/WebFuzzing/Dataset
+technology:
+  language: java
+  framework: Spring Boot          # 2.0.3
+
+original_specification:           # Swagger 2.0, served by the API at /v2/api-docs (springfox)
+  version: "2.0"
+  format: json
+  origin: generated
+  created_by: springfox 2.9.2
+  file: original/scs-swagger.json
+  source: "runtime: /v2/api-docs"
+
+authentication: none
+
+# The errors have no message: they are distinguished by the operation, taken from the path
+# Threshold: just above the highest similarity between two different failures, 0.6 (the same error in two operations)
+server_errors:
+  similarity_threshold: 0.7
+  preprocessing:
+    - json_fields: {fields: [message, path]}
+    - replace: {pattern: '(?s)/api/(\w+)/.*', with: '/api/\1'}
